@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "Run": {
+      "title": "Run",
+      "description": "An upcoming running club group run",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "pace": { "type": "string" },
+        "location": { "type": "string" },
+        "meetingPoint": { "type": "string" },
+        "surface": { "type": "string" },
+        "elevationGainM": { "type": "number" },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostAvatar": { "type": "string" },
+        "attendees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "userId": { "type": "string" },
+              "userName": { "type": "string" },
+              "userAvatar": { "type": "string" },
+              "joinedAt": { "type": "number" }
+            }
+          }
+        },
+        "maxAttendees": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "colorTheme": { "type": "string" }
+      },
+      "required": ["title", "date", "time", "distanceKm", "location", "hostName"]
+    },
+    "ClubMember": {
+      "title": "ClubMember",
+      "description": "Running club member profile and stats",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "initials": { "type": "string" },
+        "paceGroup": { "type": "string" },
+        "totalKm": { "type": "number" },
+        "runsCount": { "type": "number" },
+        "streak": { "type": "number" },
+        "favoriteSurface": { "type": "string" },
+        "joinedDate": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "ClubGoal": {
+      "title": "ClubGoal",
+      "description": "Active monthly collective squad goal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "month": { "type": "string" },
+        "targetKm": { "type": "number" },
+        "currentKm": { "type": "number" },
+        "title": { "type": "string" }
+      },
+      "required": ["month", "targetKm", "currentKm"]
+    }
+  },
+  "firestore": {
+    "runs": {
+      "schema": "Run",
+      "description": "Collection of all upcoming and past club runs"
+    },
+    "members": {
+      "schema": "ClubMember",
+      "description": "Collection of registered club members and their stats"
+    },
+    "club_goals": {
+      "schema": "ClubGoal",
+      "description": "Club mileage goals"
+    }
+  }
+}

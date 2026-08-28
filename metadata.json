@@ -1,0 +1,6 @@
+{
+  "name": "StrideCloud Running Club",
+  "description": "A vibrant running club web application where members can post upcoming group runs, RSVP, filter by pace and distance, track club squad mileage goals, and climb the leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

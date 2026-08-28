@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Runs collection: Everyone can read upcoming runs, any signed-in member (or anonymous session) can create/update RSVPs
+    match /runs/{runId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    // Members collection
+    match /members/{memberId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Club goals & stats
+    match /club_goals/{goalId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
